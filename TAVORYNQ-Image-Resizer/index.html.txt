@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Online Image Resizer – Free Resize JPG, PNG &amp; WebP | Tavorynq</title>
+  <meta name="description" content="Free online image resizer. Resize JPG, PNG and WebP images to custom dimensions directly in your browser. No login, no server upload, no watermark.">
+  <link rel="canonical" href="https://YOUR-DOMAIN.com/">
+  <meta name="robots" content="index, follow">
+
+  <!-- Inline SVG favicon: koi extra file ya request nahi -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Ctext x='32' y='44' font-family='system-ui,sans-serif' font-size='36' font-weight='700' text-anchor='middle' fill='%23ffffff'%3ET%3C/text%3E%3C/svg%3E">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tavorynq">
+  <meta property="og:title" content="Online Image Resizer – Free Resize JPG, PNG &amp; WebP | Tavorynq">
+  <meta property="og:description" content="Resize images to custom dimensions right in your browser. Free, private, no login required.">
+  <meta property="og:url" content="https://YOUR-DOMAIN.com/">
+  <!-- Baad mein ek 1200x630 image bana kar yeh line uncomment karein:
+  <meta property="og:image" content="https://YOUR-DOMAIN.com/og-image.png"> -->
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Online Image Resizer | Tavorynq">
+  <meta name="twitter:description" content="Free browser-based image resizer for JPG, PNG and WebP. No upload to any server.">
+
+  <meta name="theme-color" content="#0f172a">
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Structured data: genuinely applicable (WebApplication) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Tavorynq Image Resizer",
+    "url": "https://YOUR-DOMAIN.com/",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Any modern web browser",
+    "browserRequirements": "Requires JavaScript and HTML Canvas support",
+    "description": "Free online image resizer for JPG, PNG and WebP files with custom dimensions, preset sizes and quality control. Images are processed locally in the browser.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Tavorynq"
+    }
+  }
+  </script>
+</head>
+
+<body>
+
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<!-- ================= HEADER ================= -->
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="index.html" aria-label="Tavorynq home">
+      <span class="logo-mark" aria-hidden="true">T</span>
+      <span class="logo-text">Tavorynq</span>
+    </a>
+
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="index.html" aria-current="page">Image Resizer</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ================= INTRO ================= -->
+  <section class="container hero">
+    <h1>Online Image Resizer</h1>
+    <p class="hero-lead">
+      Resize JPG, PNG and WebP images to exact custom dimensions directly in your browser.
+      Free, no login, and no upload to any server — your images never leave your device.
+    </p>
+    <ul class="hero-points">
+      <li>Custom width &amp; height</li>
+      <li>Preset sizes included</li>
+      <li>JPG, PNG &amp; WebP output</li>
+      <li>100% browser-based</li>
+    </ul>
+  </section>
+
+  <!-- ================= TOOL ================= -->
+  <section class="container" aria-labelledby="tool-heading">
+    <h2 id="tool-heading" class="sr-only">Image resizer tool</h2>
+
+    <!-- Upload zone -->
+    <div class="upload-zone" id="dropZone" tabindex="0"
+         role="button" aria-label="Upload an image. Drag and drop a file here or press Enter to browse.">
+      <div class="upload-icon" aria-hidden="true">⬆</div>
+      <p class="upload-title">Drag &amp; drop your image here</p>
+      <p class="upload-sub">or</p>
+      <button type="button" class="btn btn-primary" id="browseBtn">Browse Files</button>
+      <p class="upload-note">Supported formats: JPG, JPEG, PNG, WebP</p>
+      <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp"
+             class="sr-only" tabindex="-1">
+    </div>
+
+    <!-- Status / error message -->
+    <p id="statusMessage" class="status" role="status" aria-live="polite" hidden></p>
+
+    <!-- Processing indicator -->
+    <div id="processing" class="processing" hidden>
+      <span class="spinner" aria-hidden="true"></span>
+      <span>Processing image…</span>
+    </div>
+
+    <noscript>
+      <p class="status status--error">
+        This tool needs JavaScript to resize images. Please enable JavaScript in your browser.
+      </p>
+    </noscript>
+
+    <!-- ================= WORKSPACE ================= -->
+    <div class="workspace" id="workspace" hidden>
+
+      <!-- Original image -->
+      <section class="panel panel--original" aria-labelledby="original-heading">
+        <h2 id="original-heading" class="panel-title">Original image</h2>
+        <div class="preview-box">
+          <img id="originalPreview" src="" alt="Preview of the original uploaded image">
+        </div>
+        <dl class="meta">
+          <dt>Dimensions</dt><dd id="originalDims">—</dd>
+          <dt>File size</dt><dd id="originalSize">—</dd>
+          <dt>Format</dt><dd id="originalFormat">—</dd>
+        </dl>
+      </section>
+
+      <!-- Resize settings -->
+      <section class="panel panel--settings" aria-labelledby="settings-heading">
+        <h2 id="settings-heading" class="panel-title">Resize settings</h2>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="widthInput">Width (px)</label>
+            <input type="number" id="widthInput" min="1" max="10000" step="1"
+                   inputmode="numeric" placeholder="e.g. 1280">
+          </div>
+          <div class="field">
+            <label for="heightInput">Height (px)</label>
+            <input type="number" id="heightInput" min="1" max="10000" step="1"
+                   inputmode="numeric" placeholder="e.g. 720">
+          </div>
+        </div>
+
+        <label class="checkbox">
+          <input type="checkbox" id="aspectLock" checked>
+          <span>Lock aspect ratio</span>
+        </label>
+
+        <div class="presets-wrap">
+          <p class="presets-label">Preset sizes</p>
+          <div class="preset-grid" id="presets" role="group" aria-label="Preset dimensions">
+            <button type="button" class="preset" data-width="1920" data-height="1080">
+              1920 × 1080 <small>Full HD</small>
+            </button>
+            <button type="button" class="preset" data-width="1280" data-height="720">
+              1280 × 720 <small>HD</small>
+            </button>
+            <button type="button" class="preset" data-width="1080" data-height="1080">
+              1080 × 1080 <small>Square</small>
+            </button>
+            <button type="button" class="preset" data-width="1080" data-height="1350">
+              1080 × 1350 <small>Portrait</small>
+            </button>
+            <button type="button" class="preset" data-width="1080" data-height="1920">
+              1080 × 1920 <small>Story</small>
+            </button>
+            <button type="button" class="preset" data-width="800" data-height="600">
+              800 × 600 <small>4:3</small>
+            </button>
+            <button type="button" class="preset" data-width="640" data-height="480">
+              640 × 480 <small>Small</small>
+            </button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="formatSelect">Output format</label>
+          <select id="formatSelect">
+            <option value="image/jpeg">JPG / JPEG</option>
+            <option value="image/png">PNG (keeps transparency)</option>
+            <option value="image/webp" id="webpOption">WebP</option>
+          </select>
+        </div>
+
+        <div class="field" id="qualityField" hidden>
+          <label for="qualityRange">
+            Quality <span class="quality-value" id="qualityValue">90%</span>
+          </label>
+          <input type="range" id="qualityRange" min="10" max="100" step="5" value="90">
+          <p class="field-hint">Lower quality means a smaller file size.</p>
+        </div>
+
+        <div class="panel-actions">
+          <button type="button" class="btn btn-secondary" id="resetBtn">Reset</button>
+          <button type="button" class="btn btn-ghost" id="clearBtn">Clear All</button>
+        </div>
+      </section>
+
+      <!-- Result -->
+      <section class="panel panel--result" aria-labelledby="result-heading">
+        <h2 id="result-heading" class="panel-title">Resized image</h2>
+
+        <div class="result-body">
+          <div class="preview-box">
+            <img id="resizedPreview" src="" alt="Preview of the resized image output">
+          </div>
+
+          <div class="result-info">
+            <dl class="meta">
+              <dt>Dimensions</dt><dd id="resizedDims">—</dd>
+              <dt>File size</dt><dd id="resizedSize">—</dd>
+              <dt>Format</dt><dd id="resizedFormat">—</dd>
+            </dl>
+
+            <div class="download-wrap">
+              <button type="button" class="btn btn-primary btn-lg" id="downloadBtn" disabled>
+                Download Resized Image
+              </button>
+              <p class="field-hint">
+                Your file downloads directly from your browser. Nothing is uploaded anywhere.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div><!-- /.workspace -->
+  </section>
+
+  <!-- ================= PRIVACY NOTICE ================= -->
+  <section class="container">
+    <div class="notice">
+      <h2 class="notice-title">Your privacy is protected</h2>
+      <p>
+        Tavorynq Image Resizer processes every image locally inside your browser using the
+        HTML Canvas API. No image, no filename and no personal data is sent to our servers,
+        because this tool does not have an image upload server at all.
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= HOW TO ================= -->
+  <section class="container content-section" aria-labelledby="howto-heading">
+    <h2 id="howto-heading">How to resize an image</h2>
+    <ol class="steps">
+      <li>
+        <strong>Upload your image.</strong> Drag and drop a JPG, PNG or WebP file into the upload
+        box, or click “Browse Files” and select a file from your device.
+      </li>
+      <li>
+        <strong>Check the original details.</strong> The tool shows the original width, height,
+        file size and format so you know exactly what you are starting with.
+      </li>
+      <li>
+        <strong>Enter your dimensions.</strong> Type a custom width and height, or pick one of the
+        preset sizes. Keep “Lock aspect ratio” enabled if you want to avoid stretching the image.
+      </li>
+      <li>
+        <strong>Choose the output format.</strong> Select JPG for small photos, PNG if you need
+        transparency, or WebP for the smallest modern file size.
+      </li>
+      <li>
+        <strong>Adjust the quality</strong> when using JPG or WebP. A lower quality setting reduces
+        the file size while keeping the image usable.
+      </li>
+      <li>
+        <strong>Download the result.</strong> Preview the resized image, then click
+        “Download Resized Image” to save it to your device.
+      </li>
+    </ol>
+  </section>
+
+  <!-- ================= SUPPORTED FORMATS ================= -->
+  <section class="container content-section" aria-labelledby="formats-heading">
+    <h2 id="formats-heading">Supported image formats</h2>
+    <div class="format-grid">
+      <article class="format-card">
+        <h3>JPG / JPEG</h3>
+        <p>
+          Best for photographs. Small file sizes and universal support. JPG does not support
+          transparency, so transparent areas are filled with white when you export as JPG.
+        </p>
+      </article>
+      <article class="format-card">
+        <h3>PNG</h3>
+        <p>
+          Best for logos, screenshots and graphics that need a transparent background.
+          PNG output usually produces a larger file than JPG.
+        </p>
+      </article>
+      <article class="format-card">
+        <h3>WebP</h3>
+        <p>
+          A modern format that delivers small files with good quality and supports transparency.
+          WebP export works in browsers that support WebP encoding.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="container content-section" aria-labelledby="faq-heading">
+    <h2 id="faq-heading">Frequently asked questions</h2>
+
+    <details class="faq">
+      <summary>Is this image resizer really free?</summary>
+      <p>
+        Yes. Tavorynq Image Resizer is completely free to use. There is no registration, no login
+        and no subscription. The tool may display advertising in the future to support development,
+        but the resizer itself stays free.
+      </p>
+    </details>
+
+    <details class="faq">
+      <summary>Are my images uploaded to a server?</summary>
+      <p>
+        No. Image processing happens entirely inside your browser using the HTML Canvas API.
+        Your images are never transmitted to our servers or to any third party.
+      </p>
+    </details>
+
+    <details class="faq">
+      <summary>Do I need to create an account?</summary>
+      <p>
+        No account is required. Open the page, drop your image, resize it and download the result.
+      </p>
+    </details>
+
+    <details class="faq">
+      <summary>Which image formats can I resize?</summary>
+      <p>
+        You can upload JPG, JPEG, PNG and WebP files. You can export the resized image as
+        JPG, PNG or WebP, depending on what your browser supports.
+      </p>
+    </details>
+
+    <details class="faq">
+      <summary>What does “Lock aspect ratio” do?</summary>
+      <p>
+        When it is enabled, changing the width automatically recalculates the height so the image
+        keeps its original proportions and does not look stretched or squashed.
+      </p>
+    </details>
+
+    <details class="faq">
+      <summary>Will resizing reduce the quality of my image?</summary>
+      <p>
+        Enlarging an image beyond its original size will always look softer, because the extra
+        pixels have to be invented. Reducing the size normally keeps the image sharp. For JPG and
+        WebP you can control the output quality with the quality slider.
+      </p>
+    </details>
+
+    <details class="faq">
+      <summary>Why is my PNG file larger than my JPG file?</summary>
+      <p>
+        PNG uses lossless compression, which keeps every detail and transparency but produces
+        larger files. JPG uses lossy compression, which discards some detail to make the file
+        much smaller. Choose the format based on your use case.
+      </p>
+    </details>
+
+    <details class="faq">
+      <summary>Can I use this tool on a phone?</summary>
+      <p>
+        Yes. The interface is fully responsive and works on modern mobile browsers. On phones,
+        tap “Browse Files” to pick an image from your gallery.
+      </p>
+    </details>
+  </section>
+
+  <!-- ================= ABOUT SHORT ================= -->
+  <section class="container content-section" aria-labelledby="about-heading">
+    <h2 id="about-heading">About Tavorynq</h2>
+    <p>
+      Tavorynq builds simple, fast and privacy-friendly online tools for everyday tasks. Every
+      tool is designed to run directly in the browser so your data stays on your own device.
+      Read more <a href="about.html">about Tavorynq</a>.
+    </p>
+  </section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <span class="logo-mark" aria-hidden="true">T</span>
+      <span class="logo-text">Tavorynq</span>
+      <p class="footer-tag">Fast, private browser-based tools.</p>
+    </div>
+
+    <nav class="footer-nav" aria-label="Footer navigation">
+      <a href="index.html">Image Resizer</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="privacy-policy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Use</a>
+    </nav>
+  </div>
+  <div class="container footer-bottom">
+    <p>© <span id="year">2025</span> Tavorynq. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="script.js" defer></script>
+</body>
+</html>
